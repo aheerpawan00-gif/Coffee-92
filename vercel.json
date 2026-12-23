@@ -1,5 +1,5 @@
 {
-  "functions": {
-    "api/*.js": { "runtime": "nodejs20.x" }
-  }
+ "$schema": "https://openapi.vercel.com/vercel.json",
+ "version": 2
+
 }
