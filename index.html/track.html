@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Track My Order | Coffee 92</title></head><body>
+<header><a class="brand" href="index.html">COFFEE <span>92</span></a><nav><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="customer.html">My Orders</a></nav></header>
+<main class="wrap" style="max-width:720px"><p class="eyebrow">Live tracking</p><h1>Track My Order</h1><p class="muted">This page updates by itself. No need to refresh.</p>
+<div class="panel row" style="margin:20px 0"><input id="oid" placeholder="Paste your order ID" style="flex:1;margin:0"><button id="go">Track</button></div>
+<p id="nf" class="muted hidden" style="color:#963d35">Order not found. Please check the ID and try again.</p>
+<div id="view" class="hidden">
+<section class="panel" style="text-align:center"><div id="big" class="big">📝</div><h2 id="stTitle" style="margin-top:8px"></h2><p id="stMsg" class="muted"></p><div class="tl" id="tl"></div></section>
+<section class="panel"><div class="row"><h3>Order details</h3><span class="tag" id="tbl"></span></div><div id="its" style="margin-top:10px"></div>
+<div class="line" style="border-top:1px dashed var(--line);padding-top:12px"><b>Total</b><b id="tot"></b></div><p class="muted" id="pay"></p>
+<p class="muted" style="margin-top:8px">Order ID: <b id="idTxt" style="word-break:break-all"></b> <button class="ghost" id="copy" style="padding:4px 10px">Copy</button></p></section>
+<div style="text-align:center"><a class="btn" href="menu.html">Order something more</a></div></div></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+import {getFirestore,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+const db=getFirestore(initializeApp(firebaseConfig)),$=id=>document.getElementById(id);
+const flow=["Pending","Preparing","Ready","Completed"],labels=["Received","Preparing","Ready","Completed"],icons=["📝","👨‍🍳","✅","🎉"];
+const msgs={Pending:["Order received","The cafe has received your order and will accept it shortly."],Preparing:["Being prepared","Our team is preparing your order ☕"],Ready:["Ready to serve!","Your order is ready. Enjoy!"],Completed:["Completed","Thank you for visiting Coffee 92. See you again!"],Rejected:["Order rejected","Sorry, the cafe could not accept this order."]};
+let un,last="";
+function watch(id){if(un)un();last="";$("nf").classList.add("hidden");
+ un=onSnapshot(doc(db,"orders",id),s=>{if(!s.exists()){$("view").classList.add("hidden");$("nf").classList.remove("hidden");return}
+  const ids=JSON.parse(localStorage.getItem("c92_orders")||"[]");if(!ids.includes(id))localStorage.setItem("c92_orders",JSON.stringify([id,...ids].slice(0,30)));render(id,s.data())},
+  ()=>{$("view").classList.add("hidden");$("nf").classList.remove("hidden")})}
+function render(id,o){$("view").classList.remove("hidden");const rej=o.status==="Rejected",at=flow.indexOf(o.status),m=msgs[o.status]||msgs.Pending;
+ $("big").textContent=rej?"⚠️":icons[Math.max(at,0)];$("stTitle").textContent=m[0];
+ $("stMsg").textContent=rej?`${m[1]} Reason: ${o.rejectionReason||"not given"}`:m[1];
+ if(last&&last!==o.status){$("big").style.animation="none";void $("big").offsetWidth;$("big").style.animation="";if(o.status==="Ready")navigator.vibrate&&navigator.vibrate(300)}last=o.status;
+ const tl=$("tl");tl.innerHTML="";tl.classList.toggle("hidden",rej);
+ flow.forEach((_,i)=>{const d=document.createElement("div");d.className="step"+(i<at||o.status==="Completed"?" done":i===at?" now":"");d.innerHTML='<div class="dot"></div><span></span>';d.querySelector(".dot").textContent=i<at||o.status==="Completed"?"✓":icons[i];d.querySelector("span").textContent=labels[i];tl.append(d)});
+ $("tbl").textContent="Table "+o.table;const its=$("its");its.innerHTML="";
+ o.items.forEach(i=>{const l=document.createElement("div");l.className="line";l.innerHTML="<span></span><b></b>";l.children[0].textContent=`${i.name} × ${i.qty}`;l.children[1].textContent="₹"+i.price*i.qty;its.append(l)});
+ $("tot").textContent="₹"+o.total;$("pay").textContent=`Payment: ${o.paymentMethod} · ${o.paymentStatus}`;$("idTxt").textContent=id}
+$("go").onclick=()=>{const v=$("oid").value.trim();if(v){history.replaceState(null,"","?id="+encodeURIComponent(v));watch(v)}};
+$("oid").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("idTxt").textContent);$("copy").textContent="Copied ✓"};
+const start=new URLSearchParams(location.search).get("id")||JSON.parse(localStorage.getItem("c92_orders")||"[]")[0];
+if(start){$("oid").value=start;watch(start)}
+</script></body></html>
