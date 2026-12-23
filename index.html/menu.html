@@ -13,8 +13,9 @@ import {getFirestore,collection,addDoc} from "https://www.gstatic.com/firebasejs
 import {firebaseConfig} from "./firebase-config.js";
 import {items} from "./menu-data.js";
 const db=getFirestore(initializeApp(firebaseConfig)),$=id=>document.getElementById(id);
-const table=Math.min(4,Math.max(1,Number(new URLSearchParams(location.search).get("table"))||1));
-$("tableInfo").textContent=`Ordering from Table ${table}`;
+let table=Number(new URLSearchParams(location.search).get("table"));if(!(table>=1&&table<=4))table=0;
+function showTable(){const t=$("tableInfo");t.innerHTML="";if(table){t.textContent=`📍 Ordering from Table ${table}`}else{t.append("Choose your table: ");[1,2,3,4].forEach(n=>{const b=document.createElement("button");b.className="ghost";b.style.cssText="padding:6px 14px;margin:0 4px";b.textContent=n;b.onclick=()=>{table=n;showTable()};t.append(b)})}}
+showTable();
 const cart={},refs={},icon={Coffee:"☕",Tea:"🍵",Dessert:"🍰",Food:"🥪"},cats=["All",...new Set(items.map(i=>i.cat))];let cat="All";
 const price=n=>items.find(x=>x.name===n).price;
 const retrigger=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
@@ -39,7 +40,7 @@ $("clear").onclick=()=>{Object.keys(cart).forEach(n=>{delete cart[n];ctl(n)});dr
 $("payment").onchange=e=>$("upiBox").style.display=e.target.value==="UPI"?"block":"none";
 function celebrate(id){$("doneId").textContent=id;$("trackLink").href="track.html?id="+encodeURIComponent(id);const cf=$("cf");cf.innerHTML="";for(let i=0;i<26;i++){const s=document.createElement("i");s.textContent=["☕","✨","🎉","🍰"][i%4];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*1.2+"s";cf.append(s)}$("done").classList.remove("hidden")}
 $("closeDone").onclick=()=>$("done").classList.add("hidden");
-$("place").onclick=async()=>{const b=$("place");try{const en=Object.entries(cart);if(!en.length)throw Error("Add at least one item.");const pay=$("payment").value,txn=$("txn").value.trim();if(pay==="UPI"&&!txn)throw Error("Enter UPI transaction/reference ID after payment.");
+$("place").onclick=async()=>{const b=$("place");try{const en=Object.entries(cart);if(!table)throw Error("Please choose your table number first.");if(!en.length)throw Error("Add at least one item.");const pay=$("payment").value,txn=$("txn").value.trim();if(pay==="UPI"&&!txn)throw Error("Enter UPI transaction/reference ID after payment.");
  b.disabled=true;b.textContent="Placing order…";const its=en.map(([name,qty])=>({name,qty,price:price(name)}));
  const ref=await addDoc(collection(db,"orders"),{table,customer:$("customer").value.trim().slice(0,40)||"Guest",items:its,total:its.reduce((s,i)=>s+i.price*i.qty,0),paymentMethod:pay,transactionId:txn,paymentStatus:pay==="Cash"?"Pending":"Needs verification",status:"Pending",createdAt:Date.now()});
  const ids=JSON.parse(localStorage.getItem("c92_orders")||"[]");ids.unshift(ref.id);localStorage.setItem("c92_orders",JSON.stringify(ids.slice(0,30)));
