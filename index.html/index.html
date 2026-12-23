@@ -1,309 +1,220 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coffee Ninety Two | Cafe</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Ninety Two | Cafe</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#241810;--brown:#553927;--gold:#b17c50;--gold-soft:#d6a477;
+  --cream:#f5eee4;--light:#fffaf3;--muted:#7d6c5d;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--dark);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:-.01em}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+header.site{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 7%;background:rgba(36,24,16,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.06);transition:padding .3s var(--ease),box-shadow .3s}
+header.site.scrolled{padding-top:12px;padding-bottom:12px;box-shadow:0 10px 30px rgba(20,10,4,.35)}
+.logo{font:700 27px 'Playfair Display',serif;letter-spacing:.06em}
+.logo span{color:var(--gold-soft)}
+nav{display:flex;gap:34px;align-items:center}
+nav a{position:relative;font-size:14px;font-weight:500;color:#eadfd2;padding:6px 0;transition:color .25s}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold-soft);transition:right .35s var(--ease)}
+nav a:hover{color:var(--gold-soft)}
+nav a:hover::after{right:0}
+.menu-toggle{display:none;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
 
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+.btn{display:inline-block;padding:16px 32px;background:var(--gold);color:#fff;font-size:14px;font-weight:600;letter-spacing:.06em;border-radius:2px;box-shadow:0 10px 24px -10px rgba(177,124,80,.9);transition:background .25s,transform .25s var(--ease),box-shadow .25s}
+.btn:hover{background:#94603a;transform:translateY(-2px);box-shadow:0 16px 28px -12px rgba(148,96,58,.9)}
 
-    html { scroll-behavior: smooth; }
+.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold-soft);font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.heading .eyebrow,.visit .eyebrow{justify-content:center}
+.heading .eyebrow::after,.visit .eyebrow::after{content:"";width:34px;height:1px;background:currentColor}
+.about .eyebrow,.heading .eyebrow{color:var(--gold)}
 
-    body {
-      background: #f5f0e8;
-      color: #30251e;
-      font-family: 'DM Sans', sans-serif;
-    }
+.hero{min-height:min(86vh,760px);display:flex;align-items:center;padding:90px 9%;color:#fff;
+  background:linear-gradient(90deg,rgba(25,15,9,.92) 0%,rgba(25,15,9,.62) 48%,rgba(25,15,9,.18) 100%),linear-gradient(0deg,rgba(25,15,9,.55),transparent 40%),
+  url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{max-width:680px;animation:rise 1s var(--ease) both}
+.hero h1{font-size:clamp(50px,7.4vw,92px);line-height:1.04;margin-bottom:26px}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--gold-soft)}
+.hero p.lead{max-width:480px;font-size:17px;line-height:1.8;color:#eadfd2;margin-bottom:38px}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 8%;
-      background: #f5f0e8;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+section{padding:110px 8%}
+.heading{text-align:center;margin-bottom:60px}
+.heading h2{font-size:clamp(34px,5vw,52px);line-height:1.12}
+.heading p{color:var(--muted);margin:16px auto 0;max-width:520px;line-height:1.75}
 
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 25px;
-      font-weight: bold;
-    }
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:84px;align-items:center;background:var(--cream)}
+.about .photo{position:relative}
+.about .photo::before{content:"";position:absolute;inset:26px -26px -26px 26px;border:1px solid var(--gold)}
+.about img{position:relative;width:100%;height:500px;object-fit:cover;box-shadow:0 30px 60px -30px rgba(36,24,16,.5)}
+.about h2{font-size:clamp(36px,4.4vw,52px);line-height:1.12}
+.about p{color:#6b5b4d;line-height:1.9;margin:22px 0 32px;max-width:480px}
 
-    nav a {
-      color: #30251e;
-      text-decoration: none;
-      margin-left: 25px;
-      font-size: 14px;
-    }
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 14px 40px -22px rgba(50,30,15,.45);transition:transform .4s var(--ease),box-shadow .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -24px rgba(50,30,15,.55)}
+.thumb{overflow:hidden}
+.card img{width:100%;height:240px;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover img{transform:scale(1.06)}
+.info{padding:26px}
+.info h3{font-size:23px;margin-bottom:8px}
+.info p{color:var(--muted);font-size:14px;line-height:1.65}
+.center{text-align:center;margin-top:52px}
 
-    .hero {
-      min-height: 620px;
-      display: flex;
-      align-items: center;
-      padding: 80px 9%;
-      color: white;
-      background:
-        linear-gradient(90deg, rgba(25,18,13,.82), rgba(25,18,13,.12)),
-        url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1800') center/cover;
-    }
+.gallery{background:var(--cream)}
+.gallery-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-auto-rows:240px;gap:16px}
+.g{overflow:hidden;border-radius:3px}
+.g:first-child{grid-row:span 2}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.g:hover img{transform:scale(1.06)}
 
-    .hero-content {
-      max-width: 620px;
-      animation: appear 1.2s ease;
-    }
+.visit{text-align:center;background:var(--brown);color:#fff}
+.visit .eyebrow{color:var(--gold-soft)}
+.visit h2{font-size:clamp(34px,5vw,52px);margin-bottom:20px}
+.visit p{color:#e2c8ae;line-height:2;max-width:520px;margin:0 auto}
+.visit .btn{margin-top:36px}
 
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(48px, 7vw, 85px);
-      line-height: 1.08;
-      margin: 20px 0;
-    }
+footer{background:var(--dark);text-align:center;padding:44px 20px;color:#c9b9a8;font-size:13px;line-height:1.9}
+footer .logo{color:#fff;margin-bottom:10px}
 
-    .hero p {
-      font-size: 17px;
-      line-height: 1.8;
-      max-width: 480px;
-    }
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.show{opacity:1;transform:none}
 
-    .btn {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 15px 28px;
-      background: #c99b68;
-      color: #24180f;
-      text-decoration: none;
-      border-radius: 3px;
-      font-weight: bold;
-      transition: .3s;
-    }
-
-    .btn:hover {
-      background: #fff;
-      transform: translateY(-4px);
-    }
-
-    section { padding: 85px 9%; }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 43px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #82766b;
-      margin-bottom: 45px;
-    }
-
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: center;
-    }
-
-    .about img {
-      width: 100%;
-      height: 430px;
-      object-fit: cover;
-      border-radius: 5px;
-    }
-
-    .about h2 {
-      font: 42px 'Playfair Display', serif;
-      margin-bottom: 20px;
-    }
-
-    .about p { line-height: 1.9; color: #71645a; }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-    }
-
-    .menu-card {
-      background: white;
-      overflow: hidden;
-      transition: .35s;
-    }
-
-    .menu-card:hover { transform: translateY(-9px); }
-
-    .menu-card img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-    }
-
-    .menu-card div { padding: 22px; }
-
-    .menu-card h3 {
-      font: 22px 'Playfair Display', serif;
-      margin-bottom: 8px;
-    }
-
-    .menu-card p { color: #82766b; font-size: 14px; }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .gallery img {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      transition: .4s;
-    }
-
-    .gallery img:hover { transform: scale(1.03); }
-
-    .visit {
-      text-align: center;
-      background: #34251c;
-      color: white;
-    }
-
-    .visit p { line-height: 2; color: #d4c6b7; }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #211812;
-      color: #d4c6b7;
-      font-size: 13px;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: opacity .8s, transform .8s;
-    }
-
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media(max-width: 750px) {
-      nav { padding: 18px 5%; }
-      nav a { margin-left: 10px; font-size: 12px; }
-      .about { grid-template-columns: 1fr; }
-      .menu-grid, .gallery { grid-template-columns: 1fr; }
-      .hero { min-height: 550px; }
-      section { padding: 65px 6%; }
-    }
-  </style>
+@media(max-width:800px){
+  .menu-toggle{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:12px 7% 28px;background:var(--dark);flex-direction:column;align-items:flex-start;gap:0;border-top:1px solid rgba(255,255,255,.08)}
+  nav a{width:100%;padding:16px 0;font-size:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+  nav a::after{display:none}
+  nav.active{display:flex}
+  section{padding:84px 7%}
+  .about{grid-template-columns:1fr;gap:56px}
+  .about .photo::before{inset:18px -12px -18px 18px}
+  .about img{height:380px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:22px}
+}
+@media(max-width:520px){
+  section{padding:68px 6%}
+  .grid{grid-template-columns:1fr}
+  .hero{min-height:560px;padding:64px 7%}
+  .hero h1{font-size:50px}
+  .about img{height:300px}
+  .gallery-grid{grid-template-columns:1fr;grid-auto-rows:210px}
+  .g:first-child{grid-row:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
-
 <body>
 
-<nav>
-  <div class="logo">Coffee Ninety Two.</div>
-  <div>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#menu">Menu</a>
-    <a href="#visit">Visit</a>
-  </div>
+<header class="site" id="top">
+<a href="#home" class="logo">COFFEE <span>92</span></a>
+<button class="menu-toggle" id="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#menu">Menu</a>
+<a href="#visit">Visit</a>
+<a href="owner.html">Owner</a>
 </nav>
-
-<header class="hero" id="home">
-  <div class="hero-content">
-    <p>WELCOME TO COFFEE NINETY TWO</p>
-    <h1>Good Coffee.<br>Good Moments.</h1>
-    <p>A beautiful little corner for coffee, conversations and unforgettable moments.</p>
-    <a href="#menu" class="btn">Explore Our Menu</a>
-  </div>
 </header>
 
+<main>
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">Welcome to Coffee Ninety Two</div>
+<h1>Good Coffee.<br><em>Good Moments.</em></h1>
+<p class="lead">A beautiful little corner for coffee, conversations and unforgettable moments.</p>
+<a href="#menu" class="btn">EXPLORE OUR MENU</a>
+</div>
+</section>
+
 <section class="about reveal" id="about">
-  <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900" alt="Cafe coffee">
-  <div>
-    <h2>More Than Just Coffee</h2>
-    <p>Welcome to Coffee Ninety Two, where every cup tells a story. Enjoy a relaxing atmosphere, delicious flavours and beautiful moments with the people you love.</p>
-    <a href="#menu" class="btn">Discover More</a>
-  </div>
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85" alt="Cafe coffee" loading="lazy">
+</div>
+<div>
+<div class="eyebrow">Our story</div>
+<h2>More Than Just Coffee</h2>
+<p>Welcome to Coffee Ninety Two, where every cup tells a story. Enjoy a relaxing atmosphere, delicious flavours and beautiful moments with the people you love.</p>
+<a href="#menu" class="btn">DISCOVER MORE</a>
+</div>
 </section>
 
 <section id="menu" class="reveal">
-  <h2 class="section-title">Our Favourites</h2>
-  <p class="subtitle">A little taste of happiness.</p>
-
-  <div class="menu-grid">
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Coffee">
-      <div><h3>Classic Coffee</h3><p>Rich, smooth and freshly brewed.</p></div>
-    </div>
-
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=700" alt="Latte">
-      <div><h3>Creamy Latte</h3><p>Perfectly balanced coffee and milk.</p></div>
-    </div>
-
-    <div class="menu-card">
-      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700" alt="Cappuccino">
-      <div><h3>Cappuccino</h3><p>A classic cup with a creamy finish.</p></div>
-    </div>
-  </div>
-
-  <div style="text-align:center">
-    <a href="menu.html" class="btn">View Full Menu</a>
-  </div>
+<div class="heading">
+<div class="eyebrow">Made for you</div>
+<h2>Our Favourites</h2>
+<p>A little taste of happiness.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="thumb"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85" alt="Coffee" loading="lazy"></div>
+<div class="info"><h3>Classic Coffee</h3><p>Rich, smooth and freshly brewed.</p></div>
+</div>
+<div class="card">
+<div class="thumb"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=85" alt="Latte" loading="lazy"></div>
+<div class="info"><h3>Creamy Latte</h3><p>Perfectly balanced coffee and milk.</p></div>
+</div>
+<div class="card">
+<div class="thumb"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=85" alt="Cappuccino" loading="lazy"></div>
+<div class="info"><h3>Cappuccino</h3><p>A classic cup with a creamy finish.</p></div>
+</div>
+</div>
+<div class="center"><a href="menu.html" class="btn">VIEW FULL MENU</a></div>
 </section>
 
-<section class="reveal">
-  <h2 class="section-title">The Cafe Experience</h2>
-  <p class="subtitle">Coffee, comfort and good company.</p>
-
-  <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=700" alt="Cafe interior">
-    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700" alt="Cafe ambience">
-    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700" alt="Cafe seating">
-  </div>
+<section class="gallery reveal">
+<div class="heading">
+<div class="eyebrow">A visual experience</div>
+<h2>The Cafe Experience</h2>
+<p>Coffee, comfort and good company.</p>
+</div>
+<div class="gallery-grid">
+<div class="g"><img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=1000&q=85" alt="Cafe interior" loading="lazy"></div>
+<div class="g"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=85" alt="Cafe ambience" loading="lazy"></div>
+<div class="g"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=85" alt="Cafe seating" loading="lazy"></div>
+</div>
 </section>
 
 <section class="visit reveal" id="visit">
-  <h2 class="section-title">Come Say Hello</h2>
-  <p>Good coffee is always waiting for you.</p>
-  <p>Visit Coffee Ninety Two and make your day special.</p>
+<div class="eyebrow">Visit us</div>
+<h2>Come Say Hello</h2>
+<p>Good coffee is always waiting for you.</p>
+<p>Visit Coffee Ninety Two and make your day special.</p>
+<a href="menu.html" class="btn">VIEW FULL MENU</a>
 </section>
+</main>
 
 <footer>
-  © 2026 Coffee Ninety Two. All Rights Reserved.
+<div class="logo">COFFEE <span>92</span></div>
+© 2026 Coffee Ninety Two. All Rights Reserved.
 </footer>
 
 <script>
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show');
-      }
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll('.reveal').forEach(el => {
-    observer.observe(el);
-  });
+const toggle=document.getElementById("toggle"),nav=document.getElementById("nav"),header=document.getElementById("top");
+function setMenu(o){nav.classList.toggle("active",o);toggle.setAttribute("aria-expanded",o);toggle.textContent=o?"✕":"☰"}
+toggle.addEventListener("click",()=>setMenu(!nav.classList.contains("active")));
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+window.addEventListener("scroll",()=>header.classList.toggle("scrolled",window.scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
-
 </body>
 </html>
