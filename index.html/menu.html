@@ -6,7 +6,7 @@
 <label>Your name</label><input id="customer" maxlength="40" placeholder="Name"><label>Payment method</label><select id="payment"><option value="UPI">UPI</option><option value="Cash">Cash</option></select>
 <div id="upiBox"><p class="muted">Pay to UPI ID: <b id="upiId">ADD-CAFE-UPI@BANK</b></p><label>UPI transaction/reference ID</label><input id="txn" placeholder="After paying, enter ID"></div>
 <button id="place" style="width:100%">Place order</button><p id="msg" class="muted" style="margin-top:12px"></p></aside></div></main>
-<div id="done" class="overlay hidden"><div class="cf" id="cf"></div><div class="modal"><svg class="check" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h2 style="margin:12px 0 6px">Order placed!</h2><p class="muted">The cafe has received your order.<br>Order ID: <b id="doneId"></b></p><br><a class="btn" href="customer.html">Track my order</a> <button class="ghost" id="closeDone">Close</button></div></div>
+<div id="done" class="overlay hidden"><div class="cf" id="cf"></div><div class="modal"><svg class="check" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h2 style="margin:12px 0 6px">Order placed!</h2><p class="muted">The cafe has received your order.<br>Order ID: <b id="doneId"></b></p><br><a class="btn" id="trackLink" href="track.html">Track my order</a> <button class="ghost" id="closeDone">Close</button></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
 import {getFirestore,collection,addDoc} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
@@ -37,7 +37,7 @@ function draw(){const c=$("cart");c.innerHTML="";let t=0;
  if(!t)c.textContent="Cart is empty.";$("total").textContent=t;retrigger($("total"),"pop");$("clear").classList.toggle("hidden",!t)}
 $("clear").onclick=()=>{Object.keys(cart).forEach(n=>{delete cart[n];ctl(n)});draw()};
 $("payment").onchange=e=>$("upiBox").style.display=e.target.value==="UPI"?"block":"none";
-function celebrate(id){$("doneId").textContent=id;const cf=$("cf");cf.innerHTML="";for(let i=0;i<26;i++){const s=document.createElement("i");s.textContent=["☕","✨","🎉","🍰"][i%4];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*1.2+"s";cf.append(s)}$("done").classList.remove("hidden")}
+function celebrate(id){$("doneId").textContent=id;$("trackLink").href="track.html?id="+encodeURIComponent(id);const cf=$("cf");cf.innerHTML="";for(let i=0;i<26;i++){const s=document.createElement("i");s.textContent=["☕","✨","🎉","🍰"][i%4];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*1.2+"s";cf.append(s)}$("done").classList.remove("hidden")}
 $("closeDone").onclick=()=>$("done").classList.add("hidden");
 $("place").onclick=async()=>{const b=$("place");try{const en=Object.entries(cart);if(!en.length)throw Error("Add at least one item.");const pay=$("payment").value,txn=$("txn").value.trim();if(pay==="UPI"&&!txn)throw Error("Enter UPI transaction/reference ID after payment.");
  b.disabled=true;b.textContent="Placing order…";const its=en.map(([name,qty])=>({name,qty,price:price(name)}));
