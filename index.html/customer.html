@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>My Orders | Coffee 92</title></head><body>
+<header><a class="brand" href="index.html">COFFEE <span>92</span></a><nav><a href="index.html">Home</a><a  href="menu.html">Menu</a><a class="on" href="customer.html">My Orders</a></nav></header>
+<main class="wrap"><p class="eyebrow">Customer dashboard</p><h1>My Orders</h1><p class="muted">Orders placed on this device appear here and update live.</p>
+<div class="stats" style="margin:22px 0"><div class="panel"><span class="muted">Orders</span><h2 id="n">0</h2></div><div class="panel"><span class="muted">Total spent</span><h2 id="spent">₹0</h2></div></div>
+<div class="panel row"><input id="oid" placeholder="Have an order ID? Paste it here" style="flex:1;margin:0"><button id="add">Track order</button></div>
+<div id="list"></div><p id="empty" class="muted">No orders yet. <a href="menu.html" style="color:#94603a;font-weight:700">Browse the menu →</a></p></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+import {getFirestore,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+const db=getFirestore(initializeApp(firebaseConfig)),$=id=>document.getElementById(id),K="c92_orders",flow=["Pending","Preparing","Ready","Completed"],data={};
+const ids=()=>JSON.parse(localStorage.getItem(K)||"[]");
+function show(){const o=Object.values(data).sort((a,b)=>b.createdAt-a.createdAt);$("empty").classList.toggle("hidden",o.length>0);$("n").textContent=o.length;
+$("spent").textContent="₹"+o.filter(x=>x.status!=="Rejected").reduce((s,x)=>s+x.total,0);$("list").innerHTML="";
+o.forEach(x=>{const el=document.createElement("article"),at=flow.indexOf(x.status);el.className="order";
+el.innerHTML=`<div class="row"><h3>Table ${x.table} · ₹${x.total}</h3><span class="tag"></span></div><p class="muted"></p>${x.status==="Rejected"?'<p style="color:#963d35;margin-top:8px"></p>':'<div class="steps">'+flow.map((_,i)=>'<i class="'+(i<=at?"d":"")+'"></i>').join("")+'</div><div class="row muted"><span>'+flow.join("</span><span>")+'</span></div>'}<p class="muted" style="margin-top:10px"></p>`;
+el.querySelector(".tag").textContent=x.status;const ps=el.querySelectorAll("p");ps[0].textContent=x.items.map(i=>`${i.name} × ${i.qty}`).join(", ");
+if(x.status==="Rejected")ps[1].textContent="Sorry, this order was rejected: "+(x.rejectionReason||"no reason given");
+ps[ps.length-1].textContent=`Payment: ${x.paymentMethod} · ${x.paymentStatus} · ${new Date(x.createdAt).toLocaleString()}`;const a=document.createElement("a");a.href="track.html?id="+encodeURIComponent(x.id);a.textContent="Open tracking page →";a.style.cssText="color:#94603a;font-weight:700;font-size:13px;display:inline-block;margin-top:8px";el.append(a);$("list").append(el)})}
+function watch(id){if(id in data)return;data[id]=undefined;onSnapshot(doc(db,"orders",id),s=>{if(s.exists()){data[id]={...s.data(),id};show()}else{delete data[id]}})}
+ids().forEach(watch);show();
+$("add").onclick=()=>{const id=$("oid").value.trim();if(!id)return;const l=ids();if(!l.includes(id))localStorage.setItem(K,JSON.stringify([id,...l]));watch(id);$("oid").value=""};
+</script></body></html>
